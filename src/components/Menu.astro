@@ -2,36 +2,29 @@
 import { Image } from "astro:assets";
 import logo from "../assets/LogoIp.png";
 import { HandHelping, Menu, X } from "@lucide/astro";
-
-const { pathname } = Astro.url;
-
-// Clases para que el activo sea una píldora azul y los demás texto limpio
-const classActivo = "bg-blue-800 text-white font-medium py-2.5 px-6 rounded-xl transition duration-300 inline-flex items-center justify-center shadow-sm";
-const classInactivo = "text-gray-800 hover:text-blue-900 font-medium py-2 px-3 transition duration-300 inline-flex items-center justify-center";
-
-function usarClase(pathActual: string) { 
-  return pathname.toLowerCase().replaceAll("/", "") === pathActual.toLowerCase().replaceAll("/", "") ? classActivo : classInactivo;
+const {pathname} =Astro.url
+const classActivo =" text-blue-900"
+const classInactivo ="text-gray-900 border-transparent"
+function usarClase(pathActual:string){ 
+  return pathname.toLowerCase().replaceAll("/","")===pathActual.toLowerCase().replaceAll("/","")?classActivo:classInactivo
 }
 ---
 
 <nav
   class="fixed z-50 w-full bg-gray-100 py-6 px-4 md:px-10 flex items-center justify-between shadow-lg"
 >
-  <!-- Logo original intacto -->
   <div class="flex-shrink-0">
     <a href="/">
       <Image src={logo} alt="logo Idiomas Puentes" class="md:h-10 h-7 w-auto" />
     </a>
   </div>
-
-  <!-- Menú Móvil -->
   <div class="md:hidden text-blue-950">
     <input type="checkbox" class="peer hidden" id="menu" />
     <label class="cursor-pointer" for="menu">
       <Menu size="30" />
     </label>
     <div
-      class="min-h-screen min-w-screen bg-white absolute top-0 left-0 hidden peer-checked:flex flex-col z-50"
+      class="min-h-screen min-w-screen bg-white absolute top-0 left-0 hidden peer-checked:flex flex-col"
     >
       <div class="flex justify-end w-full p-4">
         <label class="cursor-pointer" for="menu">
@@ -39,48 +32,61 @@ function usarClase(pathActual: string) {
         </label>
       </div>
       <div class="p-6">
-        <ul class="list-none p-0 m-0 flex flex-col items-center text-center gap-4">
-          <li class="w-full">
-            <a href="/" class={`text-lg transition duration-300 block py-2 ${usarClase("/")}`}>
+        <ul class="list-none p-0 m-0 items-center text-center md:flex">
+          <li class="p-2 text-2xl font-bold">
+            <a
+              href="/"
+              class={"text-blue-950 transition duration-300 hover:text-blue-900 inline-block border-transparent"}>
               Inicio
-            </a>
+              </a>
           </li>
-          <li class="w-full">
-            <a href="/Nosotros" class={`text-lg transition duration-300 block py-2 ${usarClase("/Nosotros")}`}>
-              Nosotros
-            </a>
+          <li class="p-2 text-2xl font-bold">
+            <a
+              href="/Nosotros"
+              class={"text-blue-950 text-md md:text-base transition duration-300 hover:text-blue-900 inline-block pb-1 border-b-3 border-transparent"}>
+              Nosotros</a
+            >
           </li>
-          <li class="w-full">
-            <a href="/Proyectos" class={`text-lg transition duration-300 block py-2 ${usarClase("/Proyectos")}`}>
-              Proyectos
-            </a>
+          <li class="p-2 text-2xl font-bold">
+            <a
+              href="/Proyectos"
+              class="text-blue-950 text-md md:text-base transition duration-300 hover:text-blue-900 inline-block pb-1 border-b-3 border-transparent"
+              >Proyectos</a
+            >
           </li>
-          <li class="w-full">
-            <a href="/Historias" class={`text-lg transition duration-300 block py-2 ${usarClase("/Historias")}`}>
-              Historias
-            </a>
+          <li class="p-2 text-2xl font-bold">
+            <a
+              href="/Historias"
+              class="text-blue-950 text-md md:text-base transition duration-300 hover:text-blue-900 inline-block pb-1 border-b-3 border-transparent"
+              >Historias</a
+            >
           </li>
-          <li class="w-full">
-            <a href="/Recursos" class={`text-lg transition duration-300 block py-2 ${usarClase("/Recursos")}`}>
-              Recursos
-            </a>
+          <li class="p-2 text-2xl font-bold">
+            <a
+              href="/Recursos"
+              class="text-blue-950 text-md md:text-base transition duration-300 hover:text-blue-900 inline-block pb-1 border-b-3 border-transparent"
+              >Recursos</a
+            >
           </li>
-          <li class="w-full">
-            <a href="/Involucrate" class={`text-lg transition duration-300 block py-2 ${usarClase("/Involucrate")}`}>
-              Involúcrate
-            </a>
+          <li class="p-2 text-2xl font-bold">
+            <a
+              href="/Involucrate"
+              class="text-blue-950 text-md md:text-base transition duration-300 hover:text-blue-900 inline-block pb-1 border-b-3 border-transparent"
+              >Involúcrate</a
+            >
           </li>
-          <li class="w-full">
-            <a href="/Contacto" class={`text-lg transition duration-300 block py-2 ${usarClase("/Contacto")}`}>
-              Contacto
-            </a>
+          <li class="p-2 text-2xl font-bold">
+            <a
+              href="/Contacto"
+              class="text-blue-950 text-md md:text-base transition duration-300 hover:text-blue-900 inline-block pb-1 border-b-3 border-transparent"
+              >Contacto</a
+            >
           </li>
 
-          <!-- Botón de donar móvil original intacto -->
-          <li class="flex justify-center items-center mt-4 w-full">
+          <li class="flex justify-center items-center mt-4">
             <a
               href="#"
-              class="donateBtn bg-[#B35438] text-white font-medium text-sm md:text-base py-3 px-8 rounded-xl transition duration-300 hover:bg-[#8B4513] transform hover:scale-105 inline-flex items-center justify-center w-full"
+              class="donateBtn bg-blue-700 text-white font-medium text-sm md:text-base py-3 px-8 rounded-xl transition duration-300 hover:bg-blue-900 transform hover:scale-105 inline-flex items-center justify-center"
             >
               Donar
               <HandHelping class="ml-2" size="20" />
@@ -91,49 +97,60 @@ function usarClase(pathActual: string) {
     </div>
   </div>
 
-  <!-- Menú de Escritorio -->
-  <ul class="list-none p-0 m-0 items-center hidden md:flex gap-3 lg:gap-4">
-    <li>
-      <a href="/" class={`text-sm md:text-base ${usarClase("/")}`}>
-        Inicio
-      </a>
+  <ul class="list-none p-0 m-0 items-center hidden md:flex">
+    <li class="mx-6">
+      <a
+        href="/"
+        class={`transition duration-300 hover:text-gray-300 bg-blue-900 text-white inline-block items-center justify-center font-medium py-2 px-3 rounded-xl ${usarClase("/")} `}
+        >Inicio</a
+      >
     </li>
-    <li>
-      <a href="/Nosotros" class={`text-sm md:text-base ${usarClase("/Nosotros")}`}>
-        Nosotros
-      </a>
+    <li class="mx-6">
+      <a
+        href="/Nosotros"
+        class={`bg-blue-900 text-white transition duration-300 hover:text-gray-300 inline-block items-center justify-center font-medium py-2 px-3 rounded-xl ${usarClase("/Nosotros")} `}
+        >Nosotros</a
+      >
     </li>
-    <li>
-      <a href="/Proyectos" class={`text-sm md:text-base ${usarClase("/Proyectos")}`}>
-        Proyectos
-      </a>
+    <li class="mx-6">
+      <a
+        href="/Proyectos"
+        class={`text-gray-300 transition duration-300 hover:text-blue-900 inline-block ${usarClase("/Proyectos")} `}
+        >Proyectos</a
+      >
     </li>
-    <li>
-      <a href="/Historias" class={`text-sm md:text-base ${usarClase("/Historias")}`}>
-        Historias
-      </a>
+    <li class="mx-6">
+      <a
+        href="/Historias"
+        class={`text-gray-300 transition duration-300 hover:text-blue-900 inline-block ${usarClase("/Historias")} `}
+        >Historias</a
+      >
     </li>
-    <li>
-      <a href="/Recursos" class={`text-sm md:text-base ${usarClase("/Recursos")}`}>
-        Recursos
-      </a>
+    <li class="mx-6">
+      <a
+        href="/Recursos"
+        class={`text-gray-300 transition duration-300 hover:text-blue-900 inline-block ${usarClase("/Recursos")} `}
+        >Recursos</a
+      >
     </li>
-    <li>
-      <a href="/Involucrate" class={`text-sm md:text-base ${usarClase("/Involucrate")}`}>
-        Involúcrate
-      </a>
+    <li class="mx-6">
+      <a
+        href="/Involucrate"
+        class={`text-gray-300 transition duration-300 hover:text-blue-900 inline-block ${usarClase("/Involucrate")}`}
+        >Involúcrate</a
+      >
     </li>
-    <li>
-      <a href="/Contacto" class={`text-sm md:text-base ${usarClase("/Contacto")}`}>
-        Contacto
-      </a>
+    <li class="mx-6">
+      <a
+        href="/Contacto"
+        class={`text-gray-300 transition duration-300 hover:text-blue-900 inline-block ${usarClase("/Contacto")}`}
+        >Contacto</a
+      >
     </li>
 
-    <!-- Botón de donar escritorio original intacto -->
     <li>
       <a
-        href="#"
-        class="donateBtn ml-6 bg-[#B35438] text-white font-medium text-sm md:text-base py-3 px-8 rounded-xl cursor-pointer transition duration-300 hover:bg-[#8B4513] transform hover:scale-105 inline-flex items-center justify-center"
+        class="donateBtn ml-10 bg-[#B35438] text-white font-medium text-sm md:text-base py-3 px-8 rounded-xl cursor-pointer transition duration-300 hover:bg-[#8B4513] transform hover:scale-105 inline-flex items-center justify-center"
       >
         Donar
         <HandHelping class="ml-2" size="20" />
